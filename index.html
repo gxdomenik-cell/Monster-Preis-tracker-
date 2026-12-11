@@ -38,6 +38,80 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 </style>
 </head>
 <body>
+<div id="intro" class="intro" role="dialog" aria-label="Startanimation: Dose öffnen">
+<style>
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(70% 55% at 50% 38%,oklch(0.32 0.06 240),oklch(0.12 0.02 255) 70%,oklch(0.08 0.01 260));color:#fff}
+.intro.gone{display:none}
+.intro .spot{position:absolute;left:50%;top:-20%;width:140vmax;height:120vmax;transform:translateX(-50%);background:radial-gradient(closest-side,oklch(0.85 0.08 230 / .28),transparent 70%);opacity:0;transition:opacity 900ms ease}
+.intro.lit .spot{opacity:1}
+.ican{position:absolute;left:50%;top:50%;width:min(44vw,210px);aspect-ratio:1/2;margin:calc(min(44vw,210px) * -1) 0 0 calc(min(44vw,210px) * -.5);transform-origin:50% 3%;will-change:transform,opacity}
+.ican svg{width:100%;height:100%;overflow:visible;display:block}
+.ican .sweepbox{position:absolute;left:11%;right:11%;top:7.5%;bottom:3%;overflow:hidden;border-radius:10%/3%;pointer-events:none}
+.ican .sweep{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / .9) 48%,transparent 60%);mix-blend-mode:soft-light;transform:translateX(-120%);opacity:.9}
+.intro.lit .ican .sweep{animation:sweep 1.1s 450ms cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes sweep{to{transform:translateX(120%)}}
+.ilid{position:absolute;left:50%;top:46%;width:min(88vw,430px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;perspective:700px;will-change:transform,opacity}
+.ilid>svg{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 50px rgb(0 0 0 / .5))}
+.ilid{transform-origin:50% 50%}
+.itab{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;cursor:grab;touch-action:none}
+.itab svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.itab:focus-visible{outline:none}.itab:focus-visible svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px oklch(0.8 0.12 236))}
+.ispray{position:absolute;left:50%;top:25%;width:0;height:0}
+.ispray i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,oklch(0.9 0.05 225 / .7));opacity:0;animation:spray var(--t) cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes spray{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.ihint{position:absolute;left:0;right:0;bottom:calc(16% + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;color:rgb(255 255 255 / .9);opacity:0;transition:opacity 400ms ease;pointer-events:none}
+.ihint.on{opacity:1}
+.ihint svg{display:block;margin:0 auto .5rem;width:28px;height:28px;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(6px);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+.iliq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ibub{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 300ms}
+.ibub i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgb(255 255 255 / .75);background:rgb(255 255 255 / .18);animation:bub var(--t) linear var(--d) infinite}
+@keyframes bub{0%{transform:translate(0,0)}50%{transform:translate(var(--w),-55vh)}100%{transform:translate(0,-115vh)}}
+.iskip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;border-radius:999px;padding:.55rem 1rem;min-height:40px;color:#fff;font-weight:600;font-size:.9375rem;background:rgb(255 255 255 / .12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .25)}
+@media (prefers-reduced-motion:reduce){.ihint svg{animation:none!important}}
+</style>
+<div class="spot"></div>
+<div class="ican" id="ican"><div class="sweepbox"><div class="sweep"></div></div></div>
+<div class="ilid" id="ilid">
+<svg viewBox="0 0 400 400" aria-hidden="true"><defs>
+<radialGradient id="ilg" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f7f8fa"/><stop offset=".7" stop-color="#d3d8de"/><stop offset="1" stop-color="#aab1ba"/></radialGradient>
+<linearGradient id="irg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#b9c0c8"/><stop offset=".6" stop-color="#eef1f4"/><stop offset="1" stop-color="#7d8590"/></linearGradient>
+<radialGradient id="ihg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2b3b4a"/><stop offset="1" stop-color="#05080c"/></radialGradient>
+</defs>
+<circle cx="200" cy="200" r="197" fill="#5f6670"/>
+<circle cx="200" cy="200" r="191" fill="url(#irg)"/>
+<circle cx="200" cy="200" r="178" fill="#bfc5cc"/>
+<circle cx="200" cy="200" r="172" fill="url(#ilg)"/>
+<circle cx="200" cy="200" r="172" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+<circle cx="200" cy="200" r="150" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="2"/>
+<circle cx="200" cy="200" r="118" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<path id="iopen" d="M200 54 C248 54 266 80 261 103 C256 128 229 144 200 144 C171 144 144 128 139 103 C134 80 152 54 200 54 Z" fill="url(#ihg)" fill-opacity="0" stroke="#59606a" stroke-opacity=".55" stroke-width="2"/>
+<path d="M200 56 C246 56 263 80 258 102" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/>
+<path id="iglint" d="M168 78 Q200 66 232 78" fill="none" stroke="oklch(0.88 0.06 225)" stroke-width="5" stroke-linecap="round" opacity="0"/>
+<text x="290" y="318" transform="rotate(-38 290 318)" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#9aa1aa" letter-spacing="1.5">0,5 L</text>
+<text x="96" y="300" transform="rotate(42 96 300)" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#9aa1aa" letter-spacing="1.2">PFAND</text>
+</svg>
+<div class="itab" id="itab" role="button" tabindex="0" aria-label="Lasche hochziehen, um die Dose zu öffnen">
+<svg viewBox="0 0 400 400" aria-hidden="true"><defs>
+<linearGradient id="itg" x1="0" x2="1"><stop offset="0" stop-color="#9aa1aa"/><stop offset=".3" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#c3c9d0"/><stop offset="1" stop-color="#8a919b"/></linearGradient>
+</defs>
+<path d="M170 116 Q200 102 230 116 L238 198 Q246 214 250 236 L254 300 Q254 338 200 338 Q146 338 146 300 L150 236 Q154 214 162 198 Z" fill="url(#itg)" stroke="#6f7680" stroke-width="2.2"/>
+<path d="M174 124 Q200 112 226 124" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6"/>
+<path d="M172 254 Q200 242 228 254 L230 297 Q230 318 200 318 Q170 318 170 297 Z" fill="#c9ced5" stroke="#6f7680" stroke-width="2"/>
+<path d="M174 300 Q200 312 226 300" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+<circle cx="200" cy="200" r="13" fill="#d8dce1" stroke="#6f7680" stroke-width="2"/>
+<circle cx="196" cy="196" r="4" fill="#fff" opacity=".85"/>
+</svg>
+</div>
+<div class="ispray" id="ispray"></div>
+</div>
+<p class="ihint" id="ihint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>Zieh die Lasche hoch</p>
+<svg class="iliq" id="iliq" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="iqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(0.95 0.035 225)"/><stop offset=".25" stop-color="oklch(0.88 0.06 228)"/><stop offset="1" stop-color="oklch(0.72 0.1 236)"/></linearGradient>
+</defs><path id="iwave2" fill="oklch(0.98 0.015 220)" opacity=".85" d=""/><path id="iwave" fill="url(#iqg)" d=""/></svg>
+<div class="ibub" id="ibub"></div>
+<button class="iskip" id="iskip">Überspringen</button>
+</div>
 
 <style>
 .amb{position:fixed;inset:-10%;z-index:-1;pointer-events:none;transform:translateZ(0);background:radial-gradient(50% 36% at 50% 8%,color-mix(in srgb,var(--c1) 26%,transparent),transparent 70%),radial-gradient(40% 30% at 92% 55%,color-mix(in srgb,var(--c1) 12%,transparent),transparent 70%),radial-gradient(44% 34% at 8% 88%,color-mix(in srgb,var(--c3) 12%,transparent),transparent 70%)}
@@ -699,7 +773,7 @@ else {
   $('pfand').textContent = `Einzelpreise je 0,5-l-Dose. Bei Paketen steht der Paketpreis groß und der Preis pro Dose klein darunter. Immer zuzüglich 0,25 € Pfand pro Dose. Normalpreis meist ${eur(D.uvp)}. Tipp: Wische ein Angebot nach rechts, um es in den Warenkorb zu legen. Nach links wechselst du zum nächsten Tab.`;
   $('fc').innerHTML = D.prognose.filter(p => left(p.bis) >= 0).map(p => `<li><span>${esc(p.markt)}</span><span class="d num">${esc(short(p.von))} bis ${esc(short(p.bis))}</span></li>`).join('') || '<li><span>Gerade keine Prognose vorhanden.</span></li>';
   $('none').textContent = D.ohneAngebot.length ? `Diese Woche ohne Angebot: ${D.ohneAngebot.join(', ')}.` : '';
-  $('foot').innerHTML = `<p>Die Angebote werden jeden Tag geprüft. Neue Daten erscheinen jeden Montag, bei großen Änderungen auch zwischendurch. Zuerst zählen die Websites und Prospekte der Händler, ergänzt um Prospekt-Portale. „Händler“ markiert Angebote, die direkt beim Händler geprüft sind. Angaben ohne Gewähr, maßgeblich ist der Preis im Markt.</p><p>App-Stand: 11.12.2026, 01:40 Uhr</p><p>Quellen: ${D.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`).join(', ')}</p>`;
+  $('foot').innerHTML = `<p>Die Angebote werden jeden Tag geprüft. Neue Daten erscheinen jeden Montag, bei großen Änderungen auch zwischendurch. Zuerst zählen die Websites und Prospekte der Händler, ergänzt um Prospekt-Portale. „Händler“ markiert Angebote, die direkt beim Händler geprüft sind. Angaben ohne Gewähr, maßgeblich ist der Preis im Markt.</p><p>App-Stand: 11.12.2026, 09:10 Uhr</p><p>Quellen: ${D.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`).join(', ')}</p>`;
 }
 const fIdx = FIL.indexOf(filter); seg.select(fIdx < 0 ? 0 : fIdx);
 function offerSheet(a) {
@@ -1103,7 +1177,119 @@ $('thm').addEventListener('click', () => { thm = THM[(THM.indexOf(thm) + 1) % 3]
 darkMq.addEventListener('change', applyTheme);
 applyTheme();
 
+/* ---------- Startanimation: Dose kommt, Kamera auf den Deckel, Lasche ziehen, Monster füllt den Bildschirm ---------- */
+function playIntro() {
+  const I = $('intro'); if (!I) return;
+  const ican = $('ican'), ilid = $('ilid'), itab = $('itab'), hint = $('ihint'), wave = $('iwave'), wave2 = $('iwave2'), bub = $('ibub'), open = $('iopen'), glint = $('iglint'), spray = $('ispray');
+  let phase = 'enter', alive = true, raf = 0, opened = false, lift = 0, drag = null;
+  I.classList.remove('gone'); I.style.opacity = ''; I.style.transition = '';
+  document.body.style.overflow = 'hidden';
+  // Seitenansicht der Dose: Kopie der großen Dose ohne Preistexte
+  ican.querySelector('svg')?.remove();
+  const src = document.querySelector('#can3d svg');
+  if (src) { const c = src.cloneNode(true); c.querySelectorAll('#canPrice,#canShop').forEach(n => n.remove()); c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); ican.prepend(c); }
+  ican.style.opacity = '1'; ilid.style.opacity = '0'; ilid.style.transform = 'translate(-50%,-50%)'; itab.style.transform = '';
+  open.setAttribute('fill-opacity', '0'); glint.setAttribute('opacity', '0'); spray.innerHTML = ''; hint.classList.remove('on');
+  wave.setAttribute('d', ''); wave2.setAttribute('d', ''); bub.style.opacity = '0'; bub.innerHTML = '';
+  const views = document.querySelector('.views'), dock = document.querySelector('.dock');
+  const finish = fast => {
+    if (!alive) return; alive = false; cancelAnimationFrame(raf);
+    I.style.transition = `opacity ${fast ? 220 : 620}ms ease`; I.style.opacity = '0';
+    document.body.style.overflow = '';
+    if (!reduce.matches) [views, dock].forEach(el => el && el.animate([{transform: 'scale(.94)', opacity: .2}, {transform: 'none', opacity: 1}], {duration: fast ? 260 : 560, easing: 'cubic-bezier(.2,.8,.2,1)'}));
+    setTimeout(() => { I.classList.add('gone'); onIntroDone(); }, fast ? 240 : 640);
+  };
+  $('iskip').onclick = () => finish(true);
+  if (reduce.matches) { ican.style.opacity = '1'; setTimeout(() => finish(true), 600); return; }
+
+  // 1) Auftritt: Dose federt von unten ins Licht
+  const enter = new Spring(1, {damping: .72, response: .75, eps: .0008, update: v => { ican.style.transform = `translate3d(0,${v * 70}vh,0) rotate(${-10 * v}deg) scale(${1 - .15 * v})`; }});
+  enter.hold(1);
+  requestAnimationFrame(() => { I.classList.add('lit'); enter.to(0, {velocity: -1.2, done: () => setTimeout(camera, 220)}); });
+  // 2) Eine durchgehende Kamerafahrt: über die Dose kippen, Deckel wächst vom Oval zum Kreis
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function camera() {
+    if (!alive) return; phase = 'zoom';
+    ilid.style.transform = 'translate(-50%,-50%)';
+    const r = ican.getBoundingClientRect(), L = ilid.getBoundingClientRect();
+    const F = L.width, w0 = r.width * (88 / 200) / .985;              // Deckelbreite in der Seitenansicht
+    const sx0 = w0 / F, ry0 = 5.2 / 44;                                // Oval wie der Deckel von der Seite
+    const scx = r.left + r.width / 2, scy = r.top + r.height * (8 / 400);
+    const fcx = L.left + L.width / 2, fcy = L.top + L.height / 2;
+    const dx = fcx - scx, dy = fcy - scy;
+    ican.style.transformOrigin = '50% 2%';
+    const svgLid = ilid.querySelector('svg');
+    const cam = new Spring(0, {damping: 1, response: 1.15, eps: .0006, update: c => {
+      const e = sm(0, 1, c), t = sm(.12, 1, c), Z = 1 + (1 / sx0 - 1) * e;
+      ican.style.transform = `translate3d(${dx * e}px,${dy * e}px,0) scale(${Z},${Z * (1 - .78 * t)})`;
+      ican.style.opacity = String(1 - sm(.3, .82, c));
+      const sx = sx0 * Z, sy = sx * (ry0 + (1 - ry0) * t);
+      ilid.style.opacity = String(Math.min(1, c * 12));
+      ilid.style.transform = `translate(-50%,-50%) translate(${dx * (e - 1)}px,${dy * (e - 1)}px) scale(${sx},${sy})`;
+      svgLid.style.filter = `drop-shadow(0 ${30 * t}px ${50 * t}px rgb(0 0 0 / ${.5 * t}))`;
+    }});
+    cam.to(1, {done: () => { phase = 'lid'; svgLid.style.filter = ''; ilid.style.transform = 'translate(-50%,-50%)'; hint.classList.add('on'); itab.focus({preventScroll: true}); }});
+  }
+
+  // 3) Lasche ziehen: 1:1 dem Finger nach, mit Gummiband und Rückfederung
+  const tabS = new Spring(0, {damping: .55, response: .38, eps: .002, update: l => paintTab(l)});
+  function paintTab(l) {
+    lift = l; itab.style.transform = `rotateX(${Math.min(l, 1.15) * 66}deg)`;
+    if (!opened) open.setAttribute('fill-opacity', String(Math.min(.55, Math.max(0, l - .15) * .7)));
+  }
+  function crack(v) {
+    if (opened) return; opened = true; phase = 'open'; hint.classList.remove('on');
+    tabS.to(1.08, {velocity: Math.max(v, 3), damping: 1, response: .14, done: () => {
+      open.setAttribute('fill-opacity', '1'); glint.setAttribute('opacity', '.9');
+      buzz([12, 30, 18]);
+      for (let i = 0; i < 34; i++) { const p = document.createElement('i'), a = (-90 + (Math.random() - .5) * 120) * Math.PI / 180, r = 60 + Math.random() * 170;
+        p.style.cssText = `--s:${3 + Math.random() * 9}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px;--t:${500 + Math.random() * 500}ms;--d:${Math.random() * 90}ms`; spray.appendChild(p); }
+      tabS.to(.22, {damping: .5, response: .45});
+      setTimeout(fill, 420);
+    }});
+  }
+  itab.onpointerdown = e => { if (phase !== 'lid' || e.button > 0) return; drag = {id: e.pointerId, y: e.clientY, l0: lift, h: [{x: e.clientY, t: e.timeStamp}], moved: false}; try { itab.setPointerCapture(e.pointerId); } catch (er) {} itab.style.cursor = 'grabbing'; };
+  itab.onpointermove = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = drag.y - e.clientY; if (Math.abs(dy) > 6) drag.moved = true;
+    let l = drag.l0 + dy / 170; if (l < 0) l = rubber(l * 170, 80) / 170; if (l > 1) l = 1 + rubber((l - 1) * 170, 120) / 170;
+    drag.h.push({x: e.clientY, t: e.timeStamp}); while (drag.h.length > 2 && e.timeStamp - drag.h[0].t > 90) drag.h.shift();
+    tabS.hold(l); if (l > .92) { const d = drag; drag = null; crack(-velOf(d.h) / 170); }
+  };
+  const tabUp = e => {
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; itab.style.cursor = '';
+    const v = -velOf(d.h) / 170;
+    if (!d.moved) { crack(2); return; }
+    if (lift + v * .25 > .7) crack(v); else tabS.to(0, {velocity: v});
+  };
+  itab.onpointerup = tabUp; itab.onpointercancel = tabUp;
+  itab.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && phase === 'lid') { e.preventDefault(); crack(2); } };
+
+  // 4) Monster füllt den Bildschirm: Welle steigt mit Kohlensäure-Bläschen
+  function fill() {
+    phase = 'fill';
+    for (let i = 0; i < 26; i++) { const b = document.createElement('i'); b.style.cssText = `left:${Math.random() * 100}%;--s:${4 + Math.random() * 12}px;--t:${1.6 + Math.random() * 1.8}s;--d:${-Math.random() * 2}s;--w:${(Math.random() - .5) * 40}px`; bub.appendChild(b); }
+    bub.style.opacity = '1';
+    let level = 1.08, t0 = performance.now();
+    const lvl = new Spring(1.08, {damping: 1, response: 1.5, eps: .0005, update: v => { level = v; }});
+    lvl.to(-.12, {velocity: -.4});
+    const W = (phase2, amp, off) => { let d = `M0 100 L0 ${level * 100 + off}`; for (let x = 0; x <= 100; x += 4) d += ` L${x} ${(level * 100 + off + Math.sin(x * .11 + phase2) * amp + Math.sin(x * .27 + phase2 * 1.7) * amp * .4).toFixed(2)}`; return d + ' L100 100 Z'; };
+    const tick = t => {
+      if (!alive) return; const ph = (t - t0) / 1000 * 3.2, amp = 2.6 * Math.max(.2, level + .1);
+      wave2.setAttribute('d', W(ph + 1.3, amp * 1.2, -1.8)); wave.setAttribute('d', W(ph, amp, 0));
+      ilid.style.transform = `translate(-50%,-50%) scale(${1 + (1.08 - level) * .25})`;
+      bub.style.clipPath = `inset(${Math.max(0, level * 100 + 3)}% 0 0 0)`;
+      if (level < -.1) { setTimeout(() => finish(false), 180); return; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+}
+
+function onIntroDone() {}
+
 route();
+playIntro();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>

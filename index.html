@@ -45,8 +45,8 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .bar{position:sticky;top:0;z-index:15;padding-top:env(safe-area-inset-top);opacity:0;visibility:hidden;transition:opacity 180ms,visibility 180ms;border-radius:0}
 .bar.on{opacity:1;visibility:visible}
 .bar .wrap{height:46px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.0625rem}
-.views{position:relative}
-.view{display:none}.view.on{display:block}
+.views{position:relative;touch-action:pan-y}
+.view{display:none}.view.on{display:flow-root}
 h1{font-size:clamp(2.125rem,7vw,2.75rem);line-height:1.05;letter-spacing:-.028em;font-weight:800;margin:calc(-46px + 3.25rem) 0 .25rem}
 .stand{color:var(--soft);font-size:.9375rem;margin:0}
 .gh{color:var(--soft);font-size:.8125rem;padding:1.5rem 1rem .4rem;margin:0}
@@ -88,7 +88,7 @@ h1{font-size:clamp(2.125rem,7vw,2.75rem);line-height:1.05;letter-spacing:-.028em
 .save{color:var(--green);font-weight:600}
 .pk10{display:flex;align-items:center;gap:.6rem;margin-top:.75rem;padding-top:.75rem;border-top:.5px solid var(--sep);font-size:.9375rem}
 .pk10 b{font-weight:650}
-.pill{position:absolute;top:28%;left:50%;transform:translate(-50%,0) scale(.9);opacity:0;visibility:hidden;z-index:3;border-radius:999px;padding:.4rem .45rem .4rem 1rem;display:flex;align-items:center;gap:.75rem;white-space:nowrap;font-weight:600;transition:opacity 200ms,transform 320ms cubic-bezier(.3,1.5,.5,1),visibility 200ms}
+.pill{position:absolute;top:28%;left:50%;transform:translate(-50%,8px) scale(.96);opacity:0;visibility:hidden;z-index:3;border-radius:999px;padding:.4rem .45rem .4rem 1rem;display:flex;align-items:center;gap:.75rem;white-space:nowrap;font-weight:600;transition:opacity 240ms ease,transform 260ms cubic-bezier(.2,.8,.2,1),visibility 260ms}
 .pill.on{opacity:1;visibility:visible;transform:translate(-50%,-10px) scale(1)}
 .pill button{background:var(--c1);color:var(--onc);border-radius:999px;padding:.5rem .9rem;font-weight:600;font-size:.9375rem;min-height:36px}
 </style>
@@ -230,47 +230,80 @@ footer p{margin:0 0 .5rem;max-width:60ch}footer a{color:var(--blue);text-decorat
 
 <main id="v-warenkorb" class="view" aria-labelledby="t3">
 <style>
-.sum{border-radius:28px;margin-top:1rem;padding:1.1rem 1.25rem 1rem}
-.tot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
-.tot span{color:var(--soft);font-size:.9375rem}
-.tot b{font-size:clamp(2.75rem,13vw,3.75rem);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--c1t)}
-.kv2{list-style:none;margin:.9rem 0 0;padding:.6rem 0 0;border-top:.5px solid var(--sep);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
-.kv2 li{font-size:.75rem;color:var(--soft)}.kv2 b{display:block;font-size:1.125rem;color:var(--ink);font-weight:650}
-.bud{border-radius:24px;margin-top:.75rem;padding:.9rem 1.1rem 1rem}
-.bud label{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1.0625rem}
-.inp{display:flex;align-items:center;gap:.35rem;background:var(--fill);border-radius:14px;padding:0 .8rem;min-height:44px}
-.inp input{width:5.5em;border:0;background:none;font-size:1.0625rem;font-weight:650;text-align:right;outline:none}
-.meter{height:10px;border-radius:5px;background:var(--fill);margin-top:.85rem;overflow:hidden}
-.meter i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(in oklch 90deg,var(--c1),var(--c3));box-shadow:0 0 12px color-mix(in oklch,var(--c1) 50%,transparent);transform-origin:left;transition:width 380ms cubic-bezier(.3,1.2,.5,1)}
-.meter.over i{background:repeating-linear-gradient(45deg,var(--c2) 0 6px,rgba(215,221,230,.5) 6px 12px)}
-#bText{margin:.55rem 0 0;font-size:.9375rem;color:var(--soft)}#bText b{color:var(--ink)}
-.af{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem;align-items:center;padding:.7rem .7rem .7rem 1rem;position:relative}
-.af+.af::before{content:"";position:absolute;top:0;left:1rem;right:0;height:.5px;background:var(--sep)}
-.af b{font-weight:600}.af .sub{margin-top:2px}
-.mini-cta{border-radius:999px;background:var(--fill);color:var(--blue);font-weight:600;font-size:.875rem;padding:.55rem .85rem;min-height:40px;white-space:nowrap}
-.cg{border-radius:24px;margin-top:.75rem;overflow:hidden}
-.ch{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 1rem .4rem}
-.ch b{font-size:1.0625rem}.ch span{color:var(--soft);font-size:.8125rem}
-.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .75rem;align-items:center;padding:.55rem .6rem .7rem 1rem;position:relative}
-.ci+.ci::before{content:"";position:absolute;top:0;left:1rem;right:0;height:.5px;background:var(--sep)}
-.ci .ln{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--soft);font-size:.8125rem}
-.ci .ln b{color:var(--ink);font-weight:650}
-.ci .exp{color:var(--c2t);font-weight:600;text-decoration:underline}
-.stp2{display:flex;align-items:center;gap:.35rem;background:var(--fill);border-radius:999px;padding:3px}
-.stp2 button{width:38px;height:38px;border-radius:50%;font-size:1.25rem;background:light-dark(#fff,rgba(255,255,255,.12))}
-.stp2 output{min-width:2.2ch;text-align:center;font-weight:700}
-.cempty{padding:1.75rem 1rem;color:var(--soft);text-align:center;border-radius:24px;margin-top:.75rem}
+.ckh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.tot2{margin-top:1rem;border-radius:28px;padding:1.15rem 1.25rem 1.1rem}
+.tot2 .lbl{color:var(--soft);font-size:.875rem}
+.tot2 .amt{display:block;font-size:clamp(3rem,14vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:.2rem 0 .35rem;color:var(--ink)}
+.tot2 .amt small{font-size:.32em;letter-spacing:-.01em;color:var(--soft);font-weight:600;margin-left:.25em}
+.chips2{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips2 span{border-radius:999px;padding:.3rem .7rem;font-size:.8125rem;background:var(--fill);color:var(--soft)}
+.chips2 b{color:var(--ink);font-weight:650}
+.bud{margin-top:.6rem;border-radius:22px;padding:.85rem 1rem .95rem}
+.bud label{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1rem;font-weight:550}
+.inp{display:flex;align-items:center;gap:.3rem;background:var(--fill);border-radius:12px;padding:0 .75rem;min-height:44px}
+.inp input{width:5em;border:0;background:none;font-size:1.0625rem;font-weight:650;text-align:right;outline:none}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--fill);margin-top:.8rem;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(in oklch 90deg,var(--c1),var(--c3));box-shadow:0 0 12px color-mix(in oklch,var(--c1) 50%,transparent);transition:width 420ms cubic-bezier(.3,1.2,.5,1)}
+.meter.over i{background:repeating-linear-gradient(45deg,var(--c2) 0 6px,color-mix(in oklch,var(--c2) 50%,transparent) 6px 12px)}
+#bText{margin:.5rem 0 0;font-size:.875rem;color:var(--soft)}#bText b{color:var(--ink)}
+.store{margin-top:1.25rem;border-radius:24px;overflow:hidden}
+.sth{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem .55rem}
+.sth b{font-size:1.0625rem;letter-spacing:-.015em}.sth span{color:var(--soft);font-size:.8125rem}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:.85rem;align-items:start;padding:.75rem 1rem .85rem;position:relative}
+.line+.line::before{content:"";position:absolute;top:0;left:5.85rem;right:0;height:.5px;background:var(--sep)}
+.thumb{position:relative;width:64px;height:64px;border-radius:16px;background:radial-gradient(80% 80% at 50% 30%,color-mix(in oklch,var(--c1) 22%,transparent),transparent 70%),var(--fill);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .08)}
+.thumb .c{width:15px;height:38px}
+.thumb.pack .c+.c{margin-left:-6px}
+.thumb .q{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--c2);color:var(--onc);font-size:.75rem;font-weight:800;line-height:22px;text-align:center;box-shadow:0 0 0 2px var(--surface-1)}
+.ttl{font-weight:600;font-size:1rem;letter-spacing:-.015em}
+.meta{color:var(--soft);font-size:.8125rem;margin-top:2px}
+.meta .exp{color:var(--c2t);font-weight:600;text-decoration:underline}
+.ctl{display:flex;align-items:center;gap:.9rem;margin-top:.6rem}
+.stp2{display:flex;align-items:center;gap:.1rem;background:var(--fill);border-radius:999px;padding:2px}
+.stp2 button{width:34px;height:34px;border-radius:50%;font-size:1.15rem;line-height:1;color:var(--ink)}
+.stp2 button:active{background:rgb(255 255 255 / .1)}
+.stp2 output{min-width:1.8ch;text-align:center;font-weight:700;font-size:.9375rem}
+.rm{color:var(--c1t);font-size:.875rem;font-weight:550;min-height:34px}
+.lp{text-align:right;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;white-space:nowrap}
+.lp small{display:block;color:var(--soft);font-weight:500;font-size:.75rem;margin-top:2px}
+.rc{margin-top:1rem;border-radius:24px;padding:.35rem 1rem}
+.rc div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;font-size:.9375rem;color:var(--soft)}
+.rc div span:last-child{color:var(--ink)}
+.rc .sum{border-top:.5px solid var(--sep);padding-top:.8rem;margin-top:.2rem;font-size:1.125rem;font-weight:700;color:var(--ink)}
+.afw{position:relative;margin:0 -1rem}
+.afrow{display:flex;gap:.65rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;padding:.2rem 1rem .4rem;scrollbar-width:none}
+.afrow::-webkit-scrollbar{display:none}
+.afw.fr .afrow{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+.afw.fl .afrow{-webkit-mask-image:linear-gradient(to right,transparent,#000 15%);mask-image:linear-gradient(to right,transparent,#000 15%)}
+.afw.fl.fr .afrow{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.afc{flex:0 0 min(70%,240px);scroll-snap-align:start;border-radius:22px;padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.afc .n{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.afc .n small{font-size:.5em;color:var(--soft);font-weight:600;margin-left:.2em}
+.afc .m{font-weight:600}.afc .s{color:var(--soft);font-size:.8125rem}
+.afc button{margin-top:.6rem;align-self:flex-start;border-radius:999px;background:var(--c1);color:var(--onc);font-weight:650;font-size:.875rem;padding:.5rem .95rem;min-height:38px}
+.ce{margin-top:1rem;border-radius:28px;padding:2rem 1.25rem 1.4rem;text-align:center}
+.ce svg{width:56px;height:56px;color:var(--c1);opacity:.9}
+.ce h2{font-size:1.25rem;margin:.6rem 0 .25rem;letter-spacing:-.02em}
+.ce p{color:var(--soft);margin:0 auto;max-width:32ch;font-size:.9375rem}
+.ce a{display:inline-block;margin-top:1rem;border-radius:999px;background:var(--c1);color:var(--onc);font-weight:650;padding:.7rem 1.2rem;text-decoration:none}
+.clr{display:block;margin:1.25rem auto 0;color:var(--soft);font-size:.9375rem;font-weight:550;min-height:44px;padding:0 1rem}
 </style>
 <div class="wrap">
-<h1 id="t3">Warenkorb</h1><p class="stand" id="cstand">Noch leer</p>
-<div class="sum card"><div class="tot"><span>Gesamt inklusive Pfand</span><b class="num" id="cTot">0,00 €</b></div>
-<ul class="kv2"><li><b class="num" id="cWare">0,00 €</b>Ware</li><li><b class="num" id="cPfand">0,00 €</b>Pfand</li><li><b class="num" id="cCans">0</b>Dosen</li></ul></div>
+<div class="ckh"><div><h1 id="t3">Warenkorb</h1><p class="stand" id="cstand">Noch leer</p></div></div>
+<div id="cFilled">
+<div class="tot2 card"><span class="lbl">Gesamt</span><b class="amt num" id="cTot">0,00 €</b>
+<div class="chips2"><span><b class="num" id="cCans">0</b> Dosen</span><span>Ware <b class="num" id="cWare">0,00 €</b></span><span>Pfand <b class="num" id="cPfand">0,00 €</b></span></div></div>
 <div class="bud card"><label for="budget"><span>Mein Budget</span><span class="inp"><input id="budget" inputmode="decimal" autocomplete="off" placeholder="z. B. 20"><span>€</span></span></label>
 <div class="meter" id="meter"><i id="bMeter"></i></div><p id="bText">Gib dein Budget ein, dann siehst du, wie viel noch geht.</p></div>
-<p class="gh" id="afH">Was du dir noch leisten kannst</p><ul class="group card" id="afford"></ul>
-<p class="gh">Im Warenkorb, nach Markt sortiert</p><div id="cartList"></div>
-<button class="add2 card press" id="clearCart" hidden>Warenkorb leeren</button>
-<p class="foot1">Wische ein Angebot in der Liste nach links, um es hier abzulegen. Pfand: 0,25 € pro Dose, beim 10er-Pack 2,50 €. Preise ohne App-Rabatt.</p>
+<div id="cartList"></div>
+<div class="rc card" id="receipt"></div>
+<p class="gh" id="afH">Passt noch in dein Budget</p>
+<div class="afw" id="afw"><div class="afrow" id="afford"></div></div>
+<button class="clr press" id="clearCart">Warenkorb leeren</button>
+</div>
+<div class="ce card" id="cEmpty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.6h17.6"/><path d="M4.6 9.6l1.5 8.6a2.2 2.2 0 0 0 2.2 1.8h7.4a2.2 2.2 0 0 0 2.2-1.8l1.5-8.6"/><path d="M9.4 13v3.6M12 13v3.6M14.6 13v3.6"/><path d="M6.8 9.6l2.4-4.4M17.2 9.6l-2.4-4.4"/></svg>
+<h2>Dein Warenkorb ist leer</h2><p>Wische in der Angebotsliste ein Angebot nach links, dann landet es hier, Pfand schon eingerechnet.</p><a href="#angebote">Zu den Angeboten</a></div>
+<p class="foot1">Pfand: 0,25 € pro Dose, beim 10er-Pack 2,50 €. Gerechnet wird ohne App-Rabatt.</p>
 </div>
 </main>
 
@@ -476,12 +509,12 @@ function lensGroup(root, onPick) {
   const copy = row.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
   copy.querySelectorAll('a,button').forEach(e => { e.tabIndex = -1; e.removeAttribute('href'); e.removeAttribute('aria-current'); e.removeAttribute('aria-pressed'); });
   lin.appendChild(copy);
-  let xs = [0], idx = 0, drag = null, justDragged = false;
+  let xs = [0], idx = 0, drag = null, justDragged = false, peeking = false;
   const draw = () => {
     const st = Math.min(.34, Math.abs(xS.v) / 2400), s = 1 + .16 * liftS.x;
     lens.style.transform = `translate3d(${xS.x}px,0,0) scale(${s * (1 + st)},${s * (1 - st * .5)})`;
     lin.style.transform = `translate3d(${-xS.x}px,0,0)`;
-    if (!drag && liftS.target === 1 && Math.abs(xS.x - xS.target) < 4) liftS.to(0, {response: .42, damping: .5});
+    if (!drag && !peeking && liftS.target === 1 && Math.abs(xS.x - xS.target) < 4) liftS.to(0, {response: .42, damping: .5});
   };
   const xS = new Spring(0, {damping: .74, response: .44, eps: .2, update: draw});
   const liftS = new Spring(0, {damping: 1, response: .2, eps: .004, update: draw});
@@ -494,8 +527,13 @@ function lensGroup(root, onPick) {
   new ResizeObserver(measure).observe(root);
   const api = {
     get index() { return idx; },
+    peek(fi) {
+      if (xs.length !== items.length) measure();
+      const n = xs.length - 1, a = clamp(Math.floor(fi), 0, n), b = clamp(Math.ceil(fi), 0, n), t = clamp(fi - Math.floor(fi), 0, 1);
+      peeking = true; liftS.to(1, {response: .16, damping: 1}); xS.hold(xs[a] + (xs[b] - xs[a]) * t, 0);
+    },
     select(i, o = {}) {
-      idx = i; if (!root.offsetWidth) return;
+      peeking = false; idx = i; if (!root.offsetWidth) return;
       if (xs.length !== items.length) measure();
       if (!o.animate) { xS.hold(xs[i]); return; }
       liftS.to(1, {response: .16, damping: 1});
@@ -533,7 +571,7 @@ function lensGroup(root, onPick) {
 /* ---------- Ansichten mit seitlichem Wisch ---------- */
 const ORDER = ['angebote', 'warenkorb', 'kuehlschrank'];
 const views = {angebote: {el: $('v-angebote'), title: $('t1'), bar: 'Angebote'}, warenkorb: {el: $('v-warenkorb'), title: $('t3'), bar: 'Warenkorb'}, kuehlschrank: {el: $('v-kuehlschrank'), title: $('t2'), bar: 'Mein Kühlschrank'}};
-let curView = '', swoosh = null, swooshVel = 0;
+let curView = '', swoosh = null, swooshVel = 0, routeNoAnim = false;
 const tabs = lensGroup($('tabs'), (i, v) => { swooshVel = v; const h = '#' + ORDER[i]; if (location.hash !== h) location.hash = h; else route(); });
 const barObs = new IntersectionObserver(es => es.forEach(e => { if (e.target === views[curView]?.title) $('bar').classList.toggle('on', !e.isIntersecting); }), {rootMargin: '-46px 0px 0px 0px'});
 Object.values(views).forEach(v => barObs.observe(v.title));
@@ -548,9 +586,11 @@ function route() {
   if (swoosh) swoosh.jump(1);
   const inEl = views[name].el, outEl = prev ? views[prev].el : null;
   if (name !== 'kuehlschrank') closeDoor(true);
-  if (!outEl) { inEl.classList.add('on'); if (name === 'kuehlschrank') { renderFridge(); openDoor(); } return; }
+  if (!outEl) { Object.values(views).forEach(v => v.el.classList.toggle('on', v.el === inEl)); if (name === 'kuehlschrank') { renderFridge(); openDoor(); } return; }
+  if (routeNoAnim) { routeNoAnim = false; outEl.classList.remove('on'); outEl.style.cssText = ''; inEl.classList.add('on'); inEl.style.cssText = ''; if (name === 'kuehlschrank') { renderFridge(); openDoor(); } else if (name === 'warenkorb') renderCart(); else seg.measure(); return; }
   const dir = ORDER.indexOf(name) > ORDER.indexOf(prev) ? 1 : -1, sy = scrollY, W = Math.min(innerWidth, 700);
-  outEl.style.cssText = `position:fixed;left:0;right:0;top:${-sy}px;pointer-events:none;z-index:1`;
+  const ot = outEl.getBoundingClientRect().top;
+  outEl.style.cssText = `position:fixed;left:0;right:0;top:${ot}px;pointer-events:none;z-index:1;transform-origin:50% ${innerHeight / 2 - ot}px`;
   inEl.classList.add('on'); window.scrollTo(0, 0);
   if (name === 'kuehlschrank') renderFridge(); else if (name === 'warenkorb') renderCart(); else seg.measure();
   const paint = p => {
@@ -655,7 +695,7 @@ else {
   $('pfand').textContent = `Einzelpreise je 0,5-l-Dose. Bei Paketen steht der Paketpreis groß und der Preis pro Dose klein darunter. Immer zuzüglich 0,25 € Pfand pro Dose. Normalpreis meist ${eur(D.uvp)}. Tipp: Wische ein Angebot nach links, um es in den Warenkorb zu legen.`;
   $('fc').innerHTML = D.prognose.filter(p => left(p.bis) >= 0).map(p => `<li><span>${esc(p.markt)}</span><span class="d num">${esc(short(p.von))} bis ${esc(short(p.bis))}</span></li>`).join('') || '<li><span>Gerade keine Prognose vorhanden.</span></li>';
   $('none').textContent = D.ohneAngebot.length ? `Diese Woche ohne Angebot: ${D.ohneAngebot.join(', ')}.` : '';
-  $('foot').innerHTML = `<p>Die Angebote werden jeden Tag geprüft. Neue Daten erscheinen jeden Montag, bei großen Änderungen auch zwischendurch. Zuerst zählen die Websites und Prospekte der Händler, ergänzt um Prospekt-Portale. „Händler“ markiert Angebote, die direkt beim Händler geprüft sind. Angaben ohne Gewähr, maßgeblich ist der Preis im Markt.</p><p>Quellen: ${D.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`).join(', ')}</p>`;
+  $('foot').innerHTML = `<p>Die Angebote werden jeden Tag geprüft. Neue Daten erscheinen jeden Montag, bei großen Änderungen auch zwischendurch. Zuerst zählen die Websites und Prospekte der Händler, ergänzt um Prospekt-Portale. „Händler“ markiert Angebote, die direkt beim Händler geprüft sind. Angaben ohne Gewähr, maßgeblich ist der Preis im Markt.</p><p>App-Stand: 11.12.2026, 01:30 Uhr</p><p>Quellen: ${D.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`).join(', ')}</p>`;
 }
 const fIdx = FIL.indexOf(filter); seg.select(fIdx < 0 ? 0 : fIdx);
 function offerSheet(a) {
@@ -693,7 +733,7 @@ function zisch() {
     b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); b.style.animationDelay = (i * 60) + 'ms';
     canbox.appendChild(b); setTimeout(() => b.remove(), 1400 + i * 60);
   }
-  if (opened) pillTimer = setTimeout(() => $('pill').classList.remove('on'), 6000);
+  if (opened) pillTimer = setTimeout(() => $('pill').classList.remove('on'), 260 + 500);
 }
 canbox.addEventListener('click', e => { if (e.target.closest('#pill')) return; if (!tiltMoved) zisch(); tiltMoved = false; });
 canbox.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zisch(); } });
@@ -722,9 +762,9 @@ setTimeout(() => useLocal('Deine Dosen werden auf diesem Handy gespeichert.'));
 let dropKey = null, lastSig = '';
 const weekStart = () => { const d = new Date(today); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
 const totS = new Spring(0, {damping: 1, response: .6, eps: .3, update: v => { const r = Math.round(v); $('sTot').textContent = r; $('dTot').textContent = r; }});
-function renderFridge() {
+function renderFridge(force) {
   updateStats();
-  if (curView !== 'kuehlschrank') return;
+  if (curView !== 'kuehlschrank' && !force) return;
   const byKat = Object.fromEntries(KAT.map(k => [k.id, []]));
   const sorted = [...entries].sort((a, b) => SORTEN.indexOf(S[a.sorte]) - SORTEN.indexOf(S[b.sorte]) || a.ts - b.ts);
   for (const en of sorted) for (let i = 0; i < en.anzahl; i++) byKat[S[en.sorte].kat].push(en);
@@ -855,7 +895,7 @@ shead.addEventListener('pointerup', release); shead.addEventListener('pointercan
 
 /* ---------- Toast mit Rückgängig ---------- */
 let toastT = 0, undoFn = null;
-function toast(text, undo, ms) { $('toastT').textContent = text; undoFn = undo || null; $('toastB').hidden = !undo; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), ms ? ms + 260 : 5000); }
+function toast(text) { $('toastT').textContent = text; undoFn = null; $('toastB').hidden = true; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 260 + 500); }
 $('toastB').addEventListener('click', () => { const f = undoFn; undoFn = null; $('toast').classList.remove('on'); if (f) f(); });
 
 /* ---------- Warenkorb ---------- */
@@ -868,6 +908,7 @@ const unitCans = c => c.paket ? c.paket.stueck : 1;
 const unitWare = c => c.paket ? c.paket.preis : c.preis;
 const lineOf = c => { const cans = c.qty * unitCans(c), ware = c.qty * unitWare(c), pf = cans * .25; return {cans, ware, pf, sum: ware + pf}; };
 const totals = () => cart.reduce((t, c) => { const l = lineOf(c); t.cans += l.cans; t.ware += l.ware; t.pf += l.pf; t.sum += l.sum; return t; }, {cans: 0, ware: 0, pf: 0, sum: 0});
+const GEN = {b: '#eef1f5', a: 'oklch(0.80 0.12 236)'};
 const badgeS = new Spring(1, {damping: .45, response: .35, eps: .002, update: s => document.querySelectorAll('.cbadge').forEach(b => b.style.transform = `scale(${s})`)});
 function updateBadge(bounce) {
   const n = totals().cans;
@@ -879,46 +920,54 @@ function addToCart(a, qty = 1, silent) {
   if (ex) ex.qty = Math.min(99, ex.qty + qty);
   else cart.push({id, markt: a.markt, preis: a.preis, paket: a.paket ? {stueck: a.paket.stueck, preis: a.paket.preis} : null, bis: a.bis, typ: a.typ, qty: Math.min(99, qty)});
   saveCart(); updateBadge(true); buzz(12); renderCart();
-  if (!silent) toast(`${a.paket ? `${qty === 1 ? 'Ein' : qty} ${a.paket.stueck}er-Pack` : `${qty === 1 ? 'Eine Dose' : qty + ' Dosen'}`} ${a.markt} im Warenkorb`, null, 500);
+  if (!silent) toast(`${a.paket ? `${qty === 1 ? 'Ein' : qty} ${a.paket.stueck}er-Pack` : `${qty === 1 ? 'Eine Dose' : qty + ' Dosen'}`} ${a.markt} im Warenkorb`);
 }
 const budgetIn = $('budget');
 try { const b = localStorage.getItem('mt-budget'); if (b) budgetIn.value = b; } catch (e) {}
 const budget = () => { const v = parseFloat(String(budgetIn.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
 budgetIn.addEventListener('input', () => { try { localStorage.setItem('mt-budget', budgetIn.value); } catch (e) {} renderCart(); });
+let afford = [];
+const thumbHtml = c => `<span class="thumb${c.paket ? ' pack' : ''}" aria-hidden="true">${c.paket ? can(GEN) + can(GEN) + can(GEN) : can(GEN)}<span class="q num">${c.paket ? c.qty + '×' : c.qty}</span></span>`;
 function renderCart() {
-  const t = totals(), B = budget();
-  $('cTot').textContent = eur(t.sum); $('cWare').textContent = eur(t.ware); $('cPfand').textContent = eur(t.pf); $('cCans').textContent = t.cans;
-  $('cstand').textContent = cart.length ? `${t.cans} ${t.cans === 1 ? 'Dose' : 'Dosen'} aus ${new Set(cart.map(c => c.markt)).size} ${new Set(cart.map(c => c.markt)).size === 1 ? 'Markt' : 'Märkten'}` : 'Noch leer';
+  const t = totals(), B = budget(), nM = new Set(cart.map(c => c.markt)).size;
+  $('cFilled').hidden = !cart.length; $('cEmpty').hidden = !!cart.length;
+  $('cTot').innerHTML = `${esc(eur(t.sum))}<small>inkl. Pfand</small>`; $('cWare').textContent = eur(t.ware); $('cPfand').textContent = eur(t.pf); $('cCans').textContent = t.cans;
+  $('cstand').textContent = cart.length ? `${t.cans} ${t.cans === 1 ? 'Dose' : 'Dosen'} aus ${nM} ${nM === 1 ? 'Markt' : 'Märkten'}` : 'Noch leer';
   const rest = B - t.sum;
   $('meter').classList.toggle('over', B > 0 && rest < 0);
   $('bMeter').style.width = B ? Math.min(100, t.sum / B * 100) + '%' : '0';
-  $('bText').innerHTML = !B ? 'Gib dein Budget ein, dann siehst du, wie viel noch geht.' : rest >= 0 ? `Noch <b>${esc(eur(rest))}</b> übrig von ${esc(eur(B))}.` : `<b>${esc(eur(-rest))}</b> über deinem Budget von ${esc(eur(B))}.`;
-  const opts = aktiv.filter(a => !a.bed || a.bed === 'menge' || a.bed === 'app').map(a => { const unit = a.paket ? a.paket.preis + a.paket.stueck * .25 : a.preis + .25, n = B > 0 && rest > 0 ? Math.floor((rest + 1e-9) / unit) : 0; return {a, unit, n, cans: n * (a.paket ? a.paket.stueck : 1)}; })
-    .filter(o => o.n > 0).sort((x, y) => y.cans - x.cans || x.unit - y.unit).slice(0, 4);
-  afford = opts;
-  $('afH').hidden = $('afford').hidden = !B;
-  $('afford').innerHTML = opts.length ? opts.map((o, i) => `<li class="af"><span><b>${esc(o.a.markt)}</b>: ${o.a.paket ? `${o.n} × ${o.a.paket.stueck}er-Pack = ${o.cans} Dosen` : `${o.cans} ${o.cans === 1 ? 'Dose' : 'Dosen'}`}<div class="sub"><i class="td ${esc(o.a.typ)}"></i>für ${esc(eur(o.n * o.unit))} inklusive Pfand</div></span><button class="mini-cta press" data-af="${i}">Hinzufügen</button></li>`).join('')
-    : `<li class="empty">${rest <= 0 ? 'Dein Budget ist ausgeschöpft.' : 'Für den Rest reicht keine weitere Dose.'}</li>`;
+  $('bText').innerHTML = !B ? 'Gib dein Budget ein, dann siehst du, wie viel noch geht.' : rest >= 0 ? `Noch <b>${esc(eur(rest))}</b> frei von ${esc(eur(B))}` : `<b>${esc(eur(-rest))}</b> über deinem Budget von ${esc(eur(B))}`;
   const groups = {};
   cart.forEach((c, i) => (groups[c.markt] = groups[c.markt] || []).push(i));
-  $('cartList').innerHTML = cart.length ? Object.entries(groups).map(([m, idx]) => { const sub = idx.reduce((s, i) => s + lineOf(cart[i]).sum, 0);
-    return `<div class="cg card"><div class="ch"><b>${esc(m)}</b><span class="num">${esc(eur(sub))} inkl. Pfand</span></div>${idx.map(i => { const c = cart[i], l = lineOf(c), exp = left(c.bis) < 0;
-      return `<div class="ci"><span>${c.paket ? `${c.paket.stueck}er-Pack für ${esc(eur(c.paket.preis))}` : `Einzeldose für ${esc(eur(c.preis))}`}<div class="sub">${exp ? '<span class="exp">Angebot abgelaufen</span>' : `bis ${esc(fmt(c.bis))}`}</div></span>
-        <span class="stp2"><button data-c="${i}" data-d="-1" aria-label="Eins weniger">−</button><output class="num">${c.qty}</output><button data-c="${i}" data-d="1" aria-label="Eins mehr">+</button></span>
-        <div class="ln"><span class="num">${l.cans} ${l.cans === 1 ? 'Dose' : 'Dosen'}: ${esc(eur(l.ware))} + ${esc(eur(l.pf))} Pfand</span><b class="num">${esc(eur(l.sum))}</b></div></div>`; }).join('')}</div>`; }).join('')
-    : '<div class="cempty card">Noch nichts drin. Wische in der Angebotsliste ein Angebot nach links.</div>';
-  $('clearCart').hidden = !cart.length;
+  $('cartList').innerHTML = Object.entries(groups).map(([m, idx]) => {
+    const sub = idx.reduce((s, i) => s + lineOf(cart[i]).sum, 0), cans = idx.reduce((s, i) => s + lineOf(cart[i]).cans, 0), typ = cart[idx[0]].typ;
+    return `<section class="store card"><div class="sth"><b><i class="td ${esc(typ || 'super')}"></i>${esc(m)}</b><span class="num">${cans} ${cans === 1 ? 'Dose' : 'Dosen'}, ${esc(eur(sub))}</span></div>${idx.map(i => { const c = cart[i], l = lineOf(c), exp = left(c.bis) < 0;
+      return `<div class="line">${thumbHtml(c)}<div><div class="ttl">${c.paket ? `${c.paket.stueck}er-Pack` : 'Einzeldose'}</div>
+        <div class="meta">${c.paket ? `${esc(eur(c.paket.preis))} pro Pack, ${esc(eur(c.preis))} pro Dose` : `${esc(eur(c.preis))} pro Dose`}</div>
+        <div class="meta">${exp ? '<span class="exp">Angebot abgelaufen</span>' : `gültig bis ${esc(fmt(c.bis))}`}</div>
+        <div class="ctl"><span class="stp2"><button data-c="${i}" data-d="-1" aria-label="Eins weniger">−</button><output class="num">${c.qty}</output><button data-c="${i}" data-d="1" aria-label="Eins mehr">+</button></span><button class="rm" data-rm="${i}">Entfernen</button></div></div>
+        <div class="lp num">${esc(eur(l.sum))}<small>${esc(eur(l.ware))} + ${esc(eur(l.pf))} Pfand</small></div></div>`; }).join('')}</section>`; }).join('');
+  $('receipt').innerHTML = `<div><span>Ware (${t.cans} ${t.cans === 1 ? 'Dose' : 'Dosen'})</span><span class="num">${esc(eur(t.ware))}</span></div><div><span>Pfand (${t.cans} × 0,25 €)</span><span class="num">${esc(eur(t.pf))}</span></div><div class="sum"><span>Gesamt</span><span class="num">${esc(eur(t.sum))}</span></div>`;
+  const opts = aktiv.filter(a => !a.bed || a.bed === 'menge' || a.bed === 'app').map(a => { const unit = a.paket ? a.paket.preis + a.paket.stueck * .25 : a.preis + .25, n = B > 0 && rest > 0 ? Math.floor((rest + 1e-9) / unit) : 0; return {a, unit, n, cans: n * (a.paket ? a.paket.stueck : 1)}; })
+    .filter(o => o.n > 0).sort((x, y) => y.cans - x.cans || x.unit - y.unit).slice(0, 6);
+  afford = opts;
+  $('afH').hidden = $('afw').hidden = !B || !opts.length;
+  $('afford').innerHTML = opts.map((o, i) => `<article class="afc card"><span class="n num">${o.cans}<small>${o.cans === 1 ? 'Dose' : 'Dosen'}</small></span><span class="m">${esc(o.a.markt)}${o.a.paket ? `, ${o.n} × ${o.a.paket.stueck}er-Pack` : ''}</span><span class="s">für ${esc(eur(o.n * o.unit))} inkl. Pfand</span><button class="press" data-af="${i}">Hinzufügen</button></article>`).join('');
+  requestAnimationFrame(fadeAfford);
 }
-let afford = [];
+function fadeAfford() { const r = $('afford'), w = $('afw'); w.classList.toggle('fl', r.scrollLeft > 4); w.classList.toggle('fr', r.scrollLeft + r.clientWidth < r.scrollWidth - 4); }
+$('afford').addEventListener('scroll', fadeAfford, {passive: true});
 $('afford').addEventListener('click', e => { const b = e.target.closest('[data-af]'); if (b && afford[+b.dataset.af]) { const o = afford[+b.dataset.af]; addToCart(o.a, o.n); } });
 $('cartList').addEventListener('click', e => {
+  const r = e.target.closest('[data-rm]');
+  if (r) { const c = cart[+r.dataset.rm]; if (c) { cart = cart.filter(x => x !== c); saveCart(); updateBadge(); renderCart(); buzz(6); toast(`${c.markt} entfernt`); } return; }
   const b = e.target.closest('[data-c]'); if (!b) return;
   const c = cart[+b.dataset.c]; if (!c) return;
-  const before = {...c}; c.qty += +b.dataset.d; buzz(6);
-  if (c.qty <= 0) { cart = cart.filter(x => x !== c); toast(`${before.markt} entfernt`, () => { cart.push(before); saveCart(); updateBadge(); renderCart(); }); }
+  c.qty += +b.dataset.d; buzz(6);
+  if (c.qty <= 0) { cart = cart.filter(x => x !== c); toast(`${c.markt} entfernt`); }
   saveCart(); updateBadge(); renderCart();
 });
-$('clearCart').addEventListener('click', () => { const old = cart; cart = []; saveCart(); updateBadge(); renderCart(); toast('Warenkorb geleert', () => { cart = old; saveCart(); updateBadge(); renderCart(); }); });
+$('clearCart').addEventListener('click', () => { cart = []; saveCart(); updateBadge(); renderCart(); toast('Warenkorb geleert'); });
 
 /* ---------- Wischen nach links: in den Warenkorb ---------- */
 const SW_ARM = 96;
@@ -962,6 +1011,73 @@ const swEnd = e => {
 document.addEventListener('pointerup', swEnd); document.addEventListener('pointercancel', swEnd);
 document.addEventListener('click', e => { if (swJust && e.target.closest('.sw-row')) { e.preventDefault(); e.stopPropagation(); } }, true);
 updateBadge(); renderCart();
+
+/* ---------- Seitlich wischen: nächster oder vorheriger Tab ---------- */
+const viewsEl = document.querySelector('.views');
+const NO_PAGE = '.sw-row, .canbox, .lg, input, textarea, .stp2, .stp';
+let pg = null, pgJust = false, pgS = null;
+function paintPage(g, p) {
+  g.p = p;
+  if (reduce.matches) { g.outEl.style.opacity = 1 - p; if (g.inEl) g.inEl.style.opacity = p; return; }
+  g.outEl.style.transform = `translate3d(${-g.dir * g.W * .3 * p}px,0,0) scale(${1 - .03 * p})`; g.outEl.style.opacity = 1 - .45 * p;
+  if (g.inEl) g.inEl.style.transform = `translate3d(${g.dir * g.W * (1 - p)}px,0,0)`;
+  tabs.peek(g.from + g.dir * p);
+}
+function startPage(g, dir, e) {
+  g.on = true; g.dir = dir; g.W = innerWidth; g.from = ORDER.indexOf(curView); g.sy = scrollY; g.p = 0;
+  try { viewsEl.setPointerCapture(e.pointerId); } catch (er) {}
+  document.querySelectorAll('.down').forEach(x => x.classList.remove('down'));
+  g.outEl = views[curView].el;
+  const r = g.outEl.getBoundingClientRect(), top = r.top + g.sy;
+  try { getSelection().removeAllRanges(); } catch (er) {} document.body.style.userSelect = document.body.style.webkitUserSelect = 'none';
+  g.outEl.style.cssText = `position:fixed;left:0;right:0;top:${r.top}px;z-index:1;will-change:transform;transform-origin:50% ${innerHeight / 2 - r.top}px`;
+  const j = g.from + dir;
+  g.to = ORDER[j] || null; g.inEl = g.to ? views[g.to].el : null;
+  if (g.inEl) {
+    g.inEl.classList.add('on'); g.inEl.style.cssText = `position:fixed;left:0;right:0;top:${top}px;z-index:2;will-change:transform;transform:translate3d(${dir * g.W}px,0,0)`;
+    if (g.to === 'kuehlschrank') renderFridge(true); else if (g.to === 'warenkorb') renderCart(); else seg.measure();
+  }
+}
+viewsEl.addEventListener('pointerdown', e => {
+  if (e.button > 0 || isOpen || swoosh || pgS || e.target.closest(NO_PAGE)) return;
+  pg = {id: e.pointerId, sx: e.clientX, sy0: e.clientY, on: false, h: [{x: e.clientX, t: e.timeStamp}]};
+}, {passive: true});
+viewsEl.addEventListener('pointermove', e => {
+  if (!pg || e.pointerId !== pg.id) return;
+  const dx = e.clientX - pg.sx, dy = e.clientY - pg.sy0;
+  if (!pg.on) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { pg = null; return; }
+    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    startPage(pg, dx < 0 ? 1 : -1, e);
+  }
+  pg.h.push({x: e.clientX, t: e.timeStamp}); while (pg.h.length > 2 && e.timeStamp - pg.h[0].t > 90) pg.h.shift();
+  if (!pg.inEl) { pg.outEl.style.transform = `translate3d(${rubber(dx, pg.W, .35)}px,0,0)`; return; }
+  paintPage(pg, clamp(-pg.dir * dx / pg.W, 0, 1));
+});
+const pageEnd = e => {
+  if (!pg || e.pointerId !== pg.id) return;
+  const g = pg; pg = null; if (!g.on) return;
+  document.body.style.userSelect = document.body.style.webkitUserSelect = '';
+  pgJust = true; setTimeout(() => pgJust = false, 60);
+  const back = () => { g.outEl.style.cssText = ''; window.scrollTo(0, g.sy); };
+  if (!g.inEl) {
+    const m = (g.outEl.style.transform.match(/translate3d\((-?[\d.]+)px/) || [0, 0])[1];
+    pgS = new Spring(+m, {damping: 1, response: .3, eps: .5, update: x => g.outEl.style.transform = `translate3d(${x}px,0,0)`});
+    pgS.to(0, {done: () => { pgS = null; back(); }}); if (reduce.matches) { pgS = null; back(); }
+    return;
+  }
+  const v = -g.dir * velOf(g.h) / g.W, commit = g.p + project(v * g.W, .99) / g.W > .5;
+  const done = () => {
+    pgS = null;
+    if (commit) { g.outEl.classList.remove('on'); g.outEl.style.cssText = ''; g.inEl.style.cssText = ''; window.scrollTo(0, 0); routeNoAnim = true; location.hash = '#' + g.to; }
+    else { g.inEl.classList.remove('on'); g.inEl.style.cssText = ''; back(); tabs.select(g.from, {animate: true}); }
+  };
+  pgS = new Spring(g.p, {damping: commit && Math.abs(v) > .8 ? .86 : 1, response: .38, eps: .002, update: p => paintPage(g, p)});
+  if (reduce.matches) { paintPage(g, commit ? 1 : 0); done(); return; }
+  pgS.to(commit ? 1 : 0, {velocity: v, done});
+};
+viewsEl.addEventListener('pointerup', pageEnd); viewsEl.addEventListener('pointercancel', pageEnd);
+document.addEventListener('click', e => { if (pgJust && e.target.closest('.views')) { e.preventDefault(); e.stopPropagation(); } }, true);
 
 route();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -205,8 +205,8 @@ h1{font-size:clamp(2.125rem,7vw,2.75rem);line-height:1.05;letter-spacing:-.028em
 <g stroke="#fff" stroke-width="1" transform="translate(-1.2 -1.2)"><path d="M30 92 L46 116 L41 120 L58 142"/><path d="M168 66 L152 95 L160 98 L142 130"/><path d="M34 238 L52 226 L50 234 L60 228"/><path d="M174 220 L156 252 L165 254 L146 292"/><path d="M146 150 L164 168 L158 171 L172 190"/><path d="M28 170 L40 186 L35 189 L50 206"/></g>
 </g>
 <path d="M44 116 L41 120 L50 131 Z M160 98 L152 95 L149 108 Z M165 254 L156 252 L155 268 Z" fill="#cfd5dc" opacity=".85"/>
-<text x="97" y="194" text-anchor="middle" transform="rotate(-90 97 194)" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="52" letter-spacing="-3" fill="#14171c" id="canPrice">0,75 €</text>
-<text x="122" y="194" text-anchor="middle" transform="rotate(-90 122 194)" font-family="system-ui,-apple-system,sans-serif" font-weight="600" font-size="11" letter-spacing=".2" fill="#6b7480" id="canShop">Bestpreis</text>
+<text x="97" y="194" text-anchor="middle" transform="rotate(-90 97 194)" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="52" letter-spacing="-3" fill="#14171c" id="canPrice">–</text>
+<text x="122" y="194" text-anchor="middle" transform="rotate(-90 122 194)" font-family="system-ui,-apple-system,sans-serif" font-weight="600" font-size="11" letter-spacing=".2" fill="#6b7480" id="canShop">Kein Angebot</text>
 <g font-family="system-ui,-apple-system,sans-serif" fill="#7b8592" font-weight="600"><text x="100" y="314" text-anchor="middle" font-size="8.5">0,5 L</text></g>
 <rect x="30" y="300" width="28" height="18" rx="3" fill="none" stroke="#9aa3ae" stroke-width=".9"/>
 <text x="44" y="308" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.2" font-weight="700" fill="#7b8592">PFAND</text>
@@ -749,7 +749,7 @@ function renderHero() {
     $('hm').textContent = best.markt;
     $('hs').innerHTML = `Gültig bis ${esc(fmt(best.bis))}${l === 0 ? ' (nur noch heute)' : l === 1 ? ' (nur noch bis morgen)' : ''}. Statt <s>${esc(eur(D.uvp))}</s>, <span class="save">${spar(best)} % gespart</span>`;
     $('canPrice').textContent = eur(best.preis); $('canShop').textContent = 'Bestpreis bei ' + best.markt;
-  } else { $('hp').textContent = '–'; $('hm').textContent = 'Kein gültiges Angebot'; $('hs').textContent = `Neue Prospekte kommen ${fmt(D.naechsteAktualisierung)}`; }
+  } else { $('canPrice').textContent = '–'; $('canShop').textContent = 'Kein gültiges Angebot'; $('hp').textContent = '–'; $('hm').textContent = 'Kein gültiges Angebot'; $('hs').textContent = `Neue Prospekte kommen ${fmt(D.naechsteAktualisierung)}`; }
   $('pk10').hidden = !bestPack;
   if (bestPack) $('pk10').innerHTML = `<span class="badge">${bestPack.paket.stueck}er-Pack</span><span><b>${esc(bestPack.markt)}: ${esc(packLine(bestPack))}</b><small class="pd">(${esc(eur(bestPack.preis))} pro Dose)</small></span>`;
 }

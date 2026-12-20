@@ -5,26 +5,21 @@
 // dresden: true = Angebot gilt in Dresden (geprüft über meinprospekt.de/dresden).
 // quelle: Domain, auf der das Angebot geprüft wurde; offiziell: true = Website/Prospekt des Händlers selbst.
 window.MONSTER = {
-  stand: "2026-12-19",
+  stand: "2026-12-20",
   kw: 51,
   naechsteAktualisierung: "2026-12-21",
   uvp: 1.59,
   angebote: [
+    { markt: "Norma", dresden: true, typ: "super", preis: 0.75, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, nur in der Filiale; laut Portalen, auf norma-online.de nicht bestätigt", quelle: "discounto.de", offiziell: false },
+    { markt: "Aldi Nord", dresden: true, typ: "super", preis: 0.85, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, versch. Sorten", quelle: "aldi-nord.de", offiziell: true },
+    { markt: "Edeka", dresden: true, typ: "super", preis: 0.88, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, Sorte Juiced; auch E center", quelle: "meinprospekt.de", offiziell: false },
+    { markt: "Konsum Dresden", dresden: true, typ: "super", preis: 0.88, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €", quelle: "meinprospekt.de", offiziell: false },
+    { markt: "diska", dresden: true, typ: "super", preis: 0.88, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, Sorte Juiced", quelle: "meinprospekt.de", offiziell: false },
     { markt: "GetränkeLand Mayer", dresden: true, typ: "getraenke", preis: 1.39, von: "2026-12-14", bis: "2027-01-02", bed: "", hinweis: "Prospekt „Die Getränkekönner“", quelle: "meinprospekt.de", offiziell: false },
-    { markt: "Metro", dresden: true, typ: "gross", preis: 1.13, von: "2026-12-14", bis: "2026-12-19", bed: "gewerbe", hinweis: "nur mit Kundenkarte, 12er-Tray ab 13,55 €; ab 3 Trays 11,39 € je Tray (0,95 €/Dose)", quelle: "meinprospekt.de", offiziell: false },
-    { markt: "Aldi Nord", dresden: true, typ: "super", preis: 0.85, von: "2026-12-21", bis: "2026-12-26", bed: "", hinweis: "statt 1,59 €, versch. Sorten; laut Portalen, auf aldi-nord.de noch nicht bestätigt", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Norma", dresden: true, typ: "super", preis: 0.75, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, nur in der Filiale; laut Portalen, auf norma-online.de nicht geprüft", quelle: "discounto.de", offiziell: false },
-    { markt: "HOL'AB", dresden: false, typ: "getraenke", preis: 0.83, von: "2026-12-14", bis: "2026-12-19", bed: "menge", hinweis: "beim Kauf eines 12er-Packs (10,00 €)", quelle: "energy-angebote.de", offiziell: false },
-    { markt: "Markant", dresden: false, typ: "super", preis: 0.89, bis: "2026-12-19", bed: "", hinweis: "statt 1,59 €, regional", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "AEZ", dresden: false, typ: "super", preis: 0.99, von: "2026-12-14", bis: "2026-12-19", bed: "", hinweis: "statt 1,59 €, regional in Oberbayern", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "HIT", dresden: false, typ: "super", preis: 0.99, von: "2026-12-14", bis: "2026-12-19", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Nah & Frisch", dresden: false, typ: "super", preis: 0.99, bis: "2026-12-19", bed: "", hinweis: "regional", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Logo Getränkemarkt", dresden: false, typ: "getraenke", preis: 0.99, von: "2026-12-14", bis: "2026-12-19", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Getränke Oase", dresden: false, typ: "getraenke", preis: 0.99, von: "2026-12-14", bis: "2026-12-19", bed: "", hinweis: "statt 1,98 €", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Getränke Heurich", dresden: false, typ: "getraenke", preis: 0.99, von: "2026-12-14", bis: "2026-12-19", bed: "", hinweis: "regional", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Alldrink", dresden: false, typ: "getraenke", preis: 0.99, bis: "2026-12-19", bed: "", hinweis: "", quelle: "energy-angebote.de", offiziell: false },
+    { markt: "Globus", dresden: false, typ: "super", preis: 0.79, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false },
     { markt: "Finkbeiner", dresden: false, typ: "getraenke", preis: 1.11, bis: "2026-12-31", bed: "", hinweis: "regional", quelle: "energy-angebote.de", offiziell: false },
-    { markt: "Getränke Arena", dresden: false, typ: "getraenke", preis: 1.19, von: "2026-12-14", bis: "2026-12-26", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false }
+    { markt: "Getränke Arena", dresden: false, typ: "getraenke", preis: 1.19, von: "2026-12-14", bis: "2026-12-26", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false },
+    { markt: "Getränke Hörl", dresden: false, typ: "getraenke", preis: 1.35, von: "2026-12-19", bis: "2026-12-23", bed: "", hinweis: "regional in Bayern", quelle: "prospektangebote.de", offiziell: false }
   ],
   dresdenMaerkte: [
     { markt: "Aldi Nord", typ: "super" }, { markt: "Lidl", typ: "super" }, { markt: "Kaufland", typ: "super" },
@@ -37,7 +32,7 @@ window.MONSTER = {
     { markt: "Action", typ: "sonst" }, { markt: "Thomas Philipps", typ: "sonst" }, { markt: "Mäc-Geiz", typ: "sonst", hinweis: "im Insolvenzverfahren, Angebote unsicher" },
     { markt: "Metro", typ: "gross", hinweis: "nur mit Kundenkarte" }, { markt: "Selgros", typ: "gross", hinweis: "nur mit Kundenkarte" }
   ],
-  ohneAngebot: ["Aldi Nord", "Lidl", "Penny", "Netto Marken-Discount", "Edeka", "REWE"],
+  ohneAngebot: ["Lidl", "Penny", "Netto Marken-Discount", "REWE"],
   prognose: [
     { markt: "REWE", von: "2026-12-21", bis: "2027-01-09" },
     { markt: "Penny", von: "2026-12-24", bis: "2027-01-10" },
@@ -48,6 +43,7 @@ window.MONSTER = {
   ],
   quellen: [
     { name: "meinprospekt.de (Dresden)", url: "https://www.meinprospekt.de/dresden/angebote/monster-energy" },
+    { name: "kaufda.de (Dresden)", url: "https://www.kaufda.de/Dresden/Angebote/Energydrink" },
     { name: "energy-angebote.de", url: "https://energy-angebote.de/monster-energy-0-5l" },
     { name: "marktguru.de", url: "https://www.marktguru.de/b/monster-energy" },
     { name: "prospektangebote.de", url: "https://www.prospektangebote.de/angebote/monster" },

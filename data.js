@@ -41,6 +41,20 @@ window.MONSTER = {
     { markt: "Netto Marken-Discount", von: "2026-12-14", bis: "2027-02-03" },
     { markt: "Kaufland", von: "2027-01-15", bis: "2027-02-13" }
   ],
+  // verlauf: günstigster Dresdner Einzelpreis ohne Bedingung je Tag (ohne Angebot: uvp). Wird bei jedem Update fortgeschrieben.
+  verlauf: [
+    {"d":"2026-12-11","p":0.75},
+    {"d":"2026-12-12","p":0.75},
+    {"d":"2026-12-13","p":1.59},
+    {"d":"2026-12-14","p":1.39},
+    {"d":"2026-12-15","p":1.39},
+    {"d":"2026-12-16","p":1.39},
+    {"d":"2026-12-17","p":1.39},
+    {"d":"2026-12-18","p":1.39},
+    {"d":"2026-12-19","p":1.39},
+    {"d":"2026-12-20","p":1.39},
+    {"d":"2026-12-21","p":0.75}
+  ],
   quellen: [
     { name: "meinprospekt.de (Dresden)", url: "https://www.meinprospekt.de/dresden/angebote/monster-energy" },
     { name: "kaufda.de (Dresden)", url: "https://www.kaufda.de/Dresden/Angebote/Energydrink" },

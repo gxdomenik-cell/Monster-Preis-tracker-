@@ -6,4 +6,4 @@ Web-App für Monster-Energy-Angebote in Dresden, mit Warenkorb (inklusive Pfand)
 
 **Aktualisierung:** Eine geplante Aufgabe bei Claude prüft täglich die Angebote und schreibt montags (und bei großen Änderungen) eine neue `data.js` in dieses Projekt. GitHub Pages veröffentlicht sie automatisch. Die App lädt beim Öffnen immer die neueste `data.js`.
 
-Dateien: `index.html` (App), `data.js` (Angebote), `sw.js` (Offline), `manifest.json` und `icons/` (App-Symbol).
+Dateien: `index.html` (App), `data.js` (Angebote und Preisverlauf), `sw.js` (Offline), `manifest.json`, `icons/` (App-Symbol) und `img/` (Dose und Bilder der Startanimation, gerendert aus einem 3D-Modell mit eigenem Etikett).

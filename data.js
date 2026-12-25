@@ -5,21 +5,17 @@
 // dresden: true = Angebot gilt in Dresden (geprüft über meinprospekt.de/dresden).
 // quelle: Domain, auf der das Angebot geprüft wurde; offiziell: true = Website/Prospekt des Händlers selbst.
 window.MONSTER = {
-  stand: "2026-12-20",
-  kw: 51,
-  naechsteAktualisierung: "2026-12-21",
+  stand: "2026-12-25",
+  kw: 52,
+  naechsteAktualisierung: "2026-12-28",
   uvp: 1.59,
   angebote: [
-    { markt: "Norma", dresden: true, typ: "super", preis: 0.75, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, nur in der Filiale; laut Portalen, auf norma-online.de nicht bestätigt", quelle: "discounto.de", offiziell: false },
-    { markt: "Aldi Nord", dresden: true, typ: "super", preis: 0.85, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, versch. Sorten", quelle: "aldi-nord.de", offiziell: true },
-    { markt: "Edeka", dresden: true, typ: "super", preis: 0.88, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, Sorte Juiced; auch E center", quelle: "meinprospekt.de", offiziell: false },
-    { markt: "Konsum Dresden", dresden: true, typ: "super", preis: 0.88, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €", quelle: "meinprospekt.de", offiziell: false },
-    { markt: "diska", dresden: true, typ: "super", preis: 0.88, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "statt 1,59 €, Sorte Juiced", quelle: "meinprospekt.de", offiziell: false },
-    { markt: "GetränkeLand Mayer", dresden: true, typ: "getraenke", preis: 1.39, von: "2026-12-14", bis: "2027-01-02", bed: "", hinweis: "Prospekt „Die Getränkekönner“", quelle: "meinprospekt.de", offiziell: false },
-    { markt: "Globus", dresden: false, typ: "super", preis: 0.79, von: "2026-12-21", bis: "2026-12-24", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Finkbeiner", dresden: false, typ: "getraenke", preis: 1.11, bis: "2026-12-31", bed: "", hinweis: "regional", quelle: "energy-angebote.de", offiziell: false },
-    { markt: "Getränke Arena", dresden: false, typ: "getraenke", preis: 1.19, von: "2026-12-14", bis: "2026-12-26", bed: "", hinweis: "", quelle: "prospektangebote.de", offiziell: false },
-    { markt: "Getränke Hörl", dresden: false, typ: "getraenke", preis: 1.35, von: "2026-12-19", bis: "2026-12-23", bed: "", hinweis: "regional in Bayern", quelle: "prospektangebote.de", offiziell: false }
+    { markt: "Penny", dresden: true, typ: "super", preis: 0.88, von: "2026-12-28", bis: "2027-01-03", bed: "", hinweis: "statt 1,59 €; laut kaufDA Dresden und meinprospekt.de, auf penny.de nicht geprüft", quelle: "kaufda.de", offiziell: false },
+    { markt: "Netto Marken-Discount", dresden: true, typ: "super", preis: 0.77, von: "2026-12-28", bis: "2027-01-02", bed: "menge", hinweis: "„ab 0,77 €“ laut kaufDA Dresden; vermutlich Staffelpreis je nach Menge, Einzelpreis nicht angegeben", quelle: "kaufda.de", offiziell: false },
+    { markt: "Netto (Scottie)", dresden: true, typ: "super", preis: 0.89, von: "2026-12-28", bis: "2027-01-02", bed: "", hinweis: "laut kaufDA Dresden ohne Datum, Zeitraum laut energy-angebote.de; unsicher", quelle: "kaufda.de", offiziell: false },
+    { markt: "GetränkeLand Mayer", dresden: true, typ: "getraenke", preis: 1.39, von: "2026-12-14", bis: "2027-01-02", bed: "", hinweis: "Prospekt „Die Getränkekönner“", quelle: "energy-angebote.de", offiziell: false },
+    { markt: "V-Markt", dresden: false, typ: "super", preis: 0.88, von: "2026-12-28", bis: "2027-01-05", bed: "", hinweis: "regional in Bayern", quelle: "energy-angebote.de", offiziell: false },
+    { markt: "Finkbeiner", dresden: false, typ: "getraenke", preis: 1.11, bis: "2026-12-31", bed: "", hinweis: "regional", quelle: "energy-angebote.de", offiziell: false }
   ],
   dresdenMaerkte: [
     { markt: "Aldi Nord", typ: "super" }, { markt: "Lidl", typ: "super" }, { markt: "Kaufland", typ: "super" },
@@ -32,14 +28,14 @@ window.MONSTER = {
     { markt: "Action", typ: "sonst" }, { markt: "Thomas Philipps", typ: "sonst" }, { markt: "Mäc-Geiz", typ: "sonst", hinweis: "im Insolvenzverfahren, Angebote unsicher" },
     { markt: "Metro", typ: "gross", hinweis: "nur mit Kundenkarte" }, { markt: "Selgros", typ: "gross", hinweis: "nur mit Kundenkarte" }
   ],
-  ohneAngebot: ["Lidl", "Penny", "Netto Marken-Discount", "REWE"],
+  ohneAngebot: ["Lidl", "REWE", "Aldi Nord", "Norma", "Edeka", "Konsum Dresden", "diska"],
   prognose: [
     { markt: "REWE", von: "2026-12-21", bis: "2027-01-09" },
-    { markt: "Penny", von: "2026-12-24", bis: "2027-01-10" },
-    { markt: "Netto (Scottie)", von: "2026-12-31", bis: "2027-01-08" },
     { markt: "Lidl", von: "2027-01-03", bis: "2027-01-27" },
-    { markt: "Netto Marken-Discount", von: "2026-12-14", bis: "2027-02-03" },
-    { markt: "Kaufland", von: "2027-01-15", bis: "2027-02-13" }
+    { markt: "Aldi Nord", von: "2027-01-08", bis: "2027-01-14" },
+    { markt: "Kaufland", von: "2027-01-15", bis: "2027-02-13" },
+    { markt: "Müller", von: "2027-01-23", bis: "2027-02-24" },
+    { markt: "Norma", von: "2027-02-01", bis: "2027-03-01" }
   ],
   // verlauf: günstigster Dresdner Einzelpreis ohne Bedingung je Tag (ohne Angebot: uvp). Wird bei jedem Update fortgeschrieben.
   verlauf: [
@@ -53,7 +49,11 @@ window.MONSTER = {
     {"d":"2026-12-18","p":1.39},
     {"d":"2026-12-19","p":1.39},
     {"d":"2026-12-20","p":1.39},
-    {"d":"2026-12-21","p":0.75}
+    {"d":"2026-12-21","p":0.75},
+    {"d":"2026-12-22","p":0.75},
+    {"d":"2026-12-23","p":0.75},
+    {"d":"2026-12-24","p":0.75},
+    {"d":"2026-12-25","p":1.39}
   ],
   quellen: [
     { name: "meinprospekt.de (Dresden)", url: "https://www.meinprospekt.de/dresden/angebote/monster-energy" },
